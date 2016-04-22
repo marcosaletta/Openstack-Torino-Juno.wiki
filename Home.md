@@ -1,0 +1,1 @@
+Informazioni varie sul test-bed Openstack Juno di Torino
