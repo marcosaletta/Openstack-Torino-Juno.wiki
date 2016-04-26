@@ -6,7 +6,7 @@ Le reti external sono:
 
 Per far si che il traffico diretto "normale" venga diretto verso la 193.205 e il traffico "zabbix" venga diretto verso la 172.16 in ogni tenant vanno creati due router
 
-![](Openstack-Torino-Juno/Network Topology - OpenStack Dashboard.pdf)
+![reti](https://github.com/marcosaletta/Openstack-Torino-Juno/blob/master/Network%20Topology%20-%20OpenStack%20Dashboard.png)
 
 
 
