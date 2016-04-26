@@ -13,6 +13,40 @@ Il secondo (`demo22man`) e' invece su un indirizzo diverso (il .3 siccome .1 e i
 Bisogna quindi impostare su ogni macchina del tenant una regola di routing che lo definisca come percorso per il traffico verso il tenant core:
 `sudo route add -net 172.16.1.0 netmask 255.255.255.0 gw 10.10.50.3` 
 
+I file [l3_agent](https://github.com/marcosaletta/Openstack-Torino-Juno/blob/master/l3_agent.ini) e [ml2_conf](https://github.com/marcosaletta/Openstack-Torino-Juno/blob/master/ml2_conf.ini) sono quelli con i campi piu' importanti per l'implementazione della architettura a doppia rete external.
+Nello specifico bisogna fare attenzione a:
+```
+[ml2_type_flat]
+# (ListOpt) List of physical_network names with which flat networks
+# can be created. Use * to allow flat networks with arbitrary
+# physical_network names.
+#
+flat_networks = external,management
+```
+e a 
+```
+[ovs]
+local_ip = 192.168.1.72
+network_vlan_ranges = external,management
+enable_tunneling = True
+bridge_mappings = external:br-ex,management:br-man
+
+[agent]
+tunnel_types = gre
+```
+nel file di ml2, mentre nel file l3:
+```
+# When external_network_bridge is set, each L3 agent can be associated
+# with no more than one external network. This value should be set to the UUID
+# of that external network. To allow L3 agent support multiple external
+# networks, both the external_network_bridge and gateway_external_network_id
+# must be left empty.
+gateway_external_network_id =
+```
+ovvero lasciare libero il campo `gateway_external_network_id =` come anche indicato dalla descrizione.
+
+
+
 
 
      
