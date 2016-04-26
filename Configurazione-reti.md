@@ -6,4 +6,6 @@ Le reti external sono:
 
 Per far si che il traffico diretto "normale" venga diretto verso la 193.205 e il traffico "zabbix" venga diretto verso la 172.16 in ogni tenant vanno creati due router
 
+
+
      
